@@ -1,0 +1,47 @@
+openapi: 3.1.0
+info:
+  title: Veida AI OpenAI-Compatible Image API & Hosted MCP
+  version: 1.0.0
+  description: >-
+    Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card.
+    Paid unlimited subscriptions on https://veida.ai/pricing cover Basic ($14.99/mo for unlimited GPT Image 2.5 & 2.6 up to 2K) and Plus ($24.99/mo), Pro ($89.99/mo), Max ($149.99/mo) across all 14 flagship models up to 4K with commercial rights and no watermark.
+servers:
+  - url: https://veida.ai
+paths:
+  /api/v1/images/generations:
+    post:
+      summary: Generate images across 14 Veida AI models (OpenAI-compatible)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [prompt]
+              properties:
+                model:
+                  type: string
+                  default: nano-banana-3
+                prompt:
+                  type: string
+                size:
+                  type: string
+                  default: 1024x1024
+      responses:
+        "200":
+          description: Generated image payload
+        "401":
+          description: Invalid or revoked Bearer API key
+  /api/mcp:
+    post:
+      summary: Hosted Streamable HTTP MCP JSON-RPC 2.0 endpoint (6 tools + 2 resources)
+      responses:
+        "200":
+          description: JSON-RPC or SSE MCP response
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
